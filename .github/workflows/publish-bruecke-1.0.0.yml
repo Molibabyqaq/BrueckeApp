@@ -7,7 +7,7 @@ permissions:
   contents: write
 jobs:
   publish:
-    if: github.repository == 'Molibabyqaq/BrueckeApp' && github.event.before == '66c54e13e7cc5d283a00ce7eba06d2578cbeb08f'
+    if: github.repository == 'Molibabyqaq/BrueckeApp' && github.event.before == 'f95aebf3c03135f743c16b78bad5592e8ef9b3c4'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -18,6 +18,6 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          gh api -H 'Accept: application/vnd.github.raw+json' 'repos/Molibabyqaq/BrueckeApp/contents/v1.0.0/Bruecke-unsigned.ipa?ref=66c54e13e7cc5d283a00ce7eba06d2578cbeb08f' > Bruecke-unsigned.ipa
+          curl --fail --silent --show-error --location --retry 3 'https://raw.githubusercontent.com/Molibabyqaq/BrueckeApp/66c54e13e7cc5d283a00ce7eba06d2578cbeb08f/v1.0.0/Bruecke-unsigned.ipa' -o Bruecke-unsigned.ipa
           echo '54b7af4ea6eae262fdb15634dbbbdf059d66268a2f7ed5099f809a8163cf3e74  Bruecke-unsigned.ipa' | sha256sum -c -
           gh release create v1.0.0 Bruecke-unsigned.ipa --target 3a31d6d85d09be092cf16c349073e4ccceecf135 --title 'Brücke 桥词 v1.0.0' --notes ''
