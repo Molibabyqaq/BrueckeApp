@@ -1,0 +1,23 @@
+name: Publish Brücke v1.0.0
+on:
+  push:
+    branches: [downloads]
+    paths: ['.github/workflows/publish-bruecke-1.0.0.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.repository == 'Molibabyqaq/BrueckeApp' && github.event.before == '66c54e13e7cc5d283a00ce7eba06d2578cbeb08f'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify and publish the unsigned IPA from build 50633212007
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: Molibabyqaq/BrueckeApp
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api -H 'Accept: application/vnd.github.raw+json' 'repos/Molibabyqaq/BrueckeApp/contents/v1.0.0/Bruecke-unsigned.ipa?ref=66c54e13e7cc5d283a00ce7eba06d2578cbeb08f' > Bruecke-unsigned.ipa
+          echo '54b7af4ea6eae262fdb15634dbbbdf059d66268a2f7ed5099f809a8163cf3e74  Bruecke-unsigned.ipa' | sha256sum -c -
+          gh release create v1.0.0 Bruecke-unsigned.ipa --target 3a31d6d85d09be092cf16c349073e4ccceecf135 --title 'Brücke 桥词 v1.0.0' --notes ''
