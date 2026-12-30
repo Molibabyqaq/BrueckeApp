@@ -1,5 +1,6 @@
 import Foundation
 import Observation
+import SwiftUI
 #if canImport(BrueckeCore)
 import BrueckeCore
 #endif
@@ -25,6 +26,21 @@ final class AppSettings {
     var hideGenderColorOnReviewFront: Bool {
         didSet { UserDefaults.standard.set(hideGenderColorOnReviewFront, forKey: Keys.hideGenderColorOnReviewFront) }
     }
+    var appearanceMode: AppAppearanceMode {
+        didSet { UserDefaults.standard.set(appearanceMode.rawValue, forKey: Keys.appearanceMode) }
+    }
+    var readerFontScale: ReaderFontScale {
+        didSet { UserDefaults.standard.set(readerFontScale.rawValue, forKey: Keys.readerFontScale) }
+    }
+    var preferredSlowSpeed: SpeechSpeedPreset {
+        didSet { UserDefaults.standard.set(preferredSlowSpeed.rawValue, forKey: Keys.preferredSlowSpeed) }
+    }
+    var enableSyllableColoring: Bool {
+        didSet { UserDefaults.standard.set(enableSyllableColoring, forKey: Keys.enableSyllableColoring) }
+    }
+    var enableSwipeGestures: Bool {
+        didSet { UserDefaults.standard.set(enableSwipeGestures, forKey: Keys.enableSwipeGestures) }
+    }
 
     private enum Keys {
         static let dailyNewWordGoal = "bruecke.dailyNewWordGoal"
@@ -33,6 +49,11 @@ final class AppSettings {
         static let englishAccent = "bruecke.englishAccent"
         static let autoSpeakOnCardAppear = "bruecke.autoSpeakOnCardAppear"
         static let hideGenderColorOnReviewFront = "bruecke.hideGenderColorOnReviewFront"
+        static let appearanceMode = "bruecke.appearanceMode"
+        static let readerFontScale = "bruecke.readerFontScale"
+        static let preferredSlowSpeed = "bruecke.preferredSlowSpeed"
+        static let enableSyllableColoring = "bruecke.enableSyllableColoring"
+        static let enableSwipeGestures = "bruecke.enableSwipeGestures"
     }
 
     init() {
@@ -57,20 +78,43 @@ final class AppSettings {
             self.englishAccent = .us
         }
 
-        if defaults.object(forKey: Keys.autoSpeakOnCardAppear) != nil {
-            self.autoSpeakOnCardAppear = defaults.bool(forKey: Keys.autoSpeakOnCardAppear)
+        self.autoSpeakOnCardAppear = defaults.object(forKey: Keys.autoSpeakOnCardAppear) as? Bool ?? true
+        self.hideGenderColorOnReviewFront = defaults.object(forKey: Keys.hideGenderColorOnReviewFront) as? Bool ?? true
+
+        if let rawMode = defaults.string(forKey: Keys.appearanceMode),
+           let mode = AppAppearanceMode(rawValue: rawMode) {
+            self.appearanceMode = mode
         } else {
-            self.autoSpeakOnCardAppear = true
+            self.appearanceMode = .system
         }
 
-        if defaults.object(forKey: Keys.hideGenderColorOnReviewFront) != nil {
-            self.hideGenderColorOnReviewFront = defaults.bool(forKey: Keys.hideGenderColorOnReviewFront)
+        if let rawScale = defaults.string(forKey: Keys.readerFontScale),
+           let scale = ReaderFontScale(rawValue: rawScale) {
+            self.readerFontScale = scale
         } else {
-            self.hideGenderColorOnReviewFront = true
+            self.readerFontScale = .standard
         }
+
+        if let rawSpeed = defaults.string(forKey: Keys.preferredSlowSpeed),
+           let speed = SpeechSpeedPreset(rawValue: rawSpeed) {
+            self.preferredSlowSpeed = speed
+        } else {
+            self.preferredSlowSpeed = .kidsSlow
+        }
+
+        self.enableSyllableColoring = defaults.object(forKey: Keys.enableSyllableColoring) as? Bool ?? true
+        self.enableSwipeGestures = defaults.object(forKey: Keys.enableSwipeGestures) as? Bool ?? true
     }
 
     var fsrsEngine: FSRSEngine {
         FSRSEngine(desiredRetention: desiredRetention)
+    }
+
+    var preferredColorScheme: ColorScheme? {
+        switch appearanceMode {
+        case .system: return nil
+        case .light: return .light
+        case .dark: return .dark
+        }
     }
 }

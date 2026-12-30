@@ -122,4 +122,58 @@ final class BrueckeCoreTests: XCTestCase {
             }
         }
     }
+
+    // MARK: - German Silbenmethode Syllabifier Tests
+
+    func testGermanSyllabifierSplitsCompoundsAndStandardWords() {
+        let syllabifier = GermanSyllabifier()
+        XCTAssertEqual(
+            syllabifier.syllabifyWord("Krankenversicherung"),
+            ["Kran", "ken", "ver", "si", "che", "rung"]
+        )
+        XCTAssertEqual(
+            syllabifier.syllabifyWord("Vorlesung"),
+            ["Vor", "le", "sung"]
+        )
+        XCTAssertEqual(
+            syllabifier.syllabifyWord("wasser"),
+            ["was", "ser"]
+        )
+        XCTAssertEqual(syllabifier.syllabifyWord("Tag"), ["Tag"])
+    }
+
+    // MARK: - Pronunciation Scorer Tests
+
+    func testPronunciationScorerEvaluatesGermanShadowing() {
+        let scorer = PronunciationScorer()
+        let exact = scorer.evaluate(
+            target: "Guten Morgen! Ich trinke Wasser.",
+            recognized: "guten morgen ich trinke wasser"
+        )
+        XCTAssertEqual(exact.scorePercent, 100)
+        XCTAssertTrue(exact.tokens.allSatisfy(\.isMatched))
+
+        let partial = scorer.evaluate(
+            target: "Ich freue mich sehr auf das Wochenende.",
+            recognized: "Ich freue mich"
+        )
+        XCTAssertGreaterThan(partial.scorePercent, 30)
+        XCTAssertLessThan(partial.scorePercent, 70)
+    }
+
+    // MARK: - Graded Readers Integrity Tests
+
+    func testBundledGradedReadersIntegrity() throws {
+        let stories = try GradedReadersLoader.loadBundledStories()
+        let catalog = try SeedCatalogLoader.loadBundledCatalog()
+        let validWordIds = Set(catalog.words.map(\.id))
+
+        XCTAssertEqual(stories.count, 6)
+        for story in stories {
+            XCTAssertFalse(story.lines.isEmpty, "Story \(story.id) must have lines")
+            for wid in story.keyWordIds {
+                XCTAssertTrue(validWordIds.contains(wid), "Story \(story.id) references missing wordId \(wid)")
+            }
+        }
+    }
 }

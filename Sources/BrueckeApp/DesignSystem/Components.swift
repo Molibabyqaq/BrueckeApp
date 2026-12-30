@@ -85,13 +85,14 @@ struct PronunciationControlRow: View {
     let tint: Color
     let onNormal: () -> Void
     let onSlow: () -> Void
+    var onKidsSlow: (() -> Void)? = nil
 
     var body: some View {
-        HStack(spacing: 10) {
+        HStack(spacing: 8) {
             Button(action: onNormal) {
                 Label(label, systemImage: "speaker.wave.2.fill")
                     .font(.subheadline.weight(.medium))
-                    .padding(.horizontal, 14)
+                    .padding(.horizontal, 12)
                     .padding(.vertical, 8)
                     .foregroundStyle(tint)
                     .background(tint.opacity(0.12), in: Capsule())
@@ -99,14 +100,26 @@ struct PronunciationControlRow: View {
             .buttonStyle(.plain)
 
             Button(action: onSlow) {
-                Label("0.7x", systemImage: "tortoise.fill")
-                    .font(.subheadline.weight(.medium))
-                    .padding(.horizontal, 12)
+                Label("0.72x", systemImage: "tortoise.fill")
+                    .font(.caption.weight(.semibold))
+                    .padding(.horizontal, 10)
                     .padding(.vertical, 8)
                     .foregroundStyle(.secondary)
                     .background(Color.primary.opacity(0.06), in: Capsule())
             }
             .buttonStyle(.plain)
+
+            if let onKidsSlow {
+                Button(action: onKidsSlow) {
+                    Text("0.55x 超慢")
+                        .font(.caption.weight(.semibold))
+                        .padding(.horizontal, 10)
+                        .padding(.vertical, 8)
+                        .foregroundStyle(BrueckeTheme.verbAmber)
+                        .background(BrueckeTheme.verbAmber.opacity(0.12), in: Capsule())
+                }
+                .buttonStyle(.plain)
+            }
         }
     }
 }

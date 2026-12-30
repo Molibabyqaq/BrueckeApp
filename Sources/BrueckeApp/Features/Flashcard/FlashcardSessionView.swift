@@ -23,6 +23,8 @@ struct FlashcardSessionView: View {
     @State private var againCount: Int = 0
     @State private var flipHapticTrigger: Int = 0
     @State private var rateHapticTrigger: Int = 0
+    @State private var dragOffset: CGSize = .zero
+    @State private var shadowingWord: WordEntry?
 
     var body: some View {
         NavigationStack {
@@ -90,6 +92,14 @@ struct FlashcardSessionView: View {
             }
             .sensoryFeedback(.impact(flexibility: .soft), trigger: flipHapticTrigger)
             .sensoryFeedback(.selection, trigger: rateHapticTrigger)
+            .sheet(item: $shadowingWord) { target in
+                ShadowingPracticeSheet(
+                    targetGerman: target.exampleDE,
+                    chineseHint: target.exampleZH,
+                    englishHint: target.exampleEN,
+                    speed: settings.preferredSlowSpeed
+                )
+            }
         }
     }
 
@@ -157,8 +167,66 @@ struct FlashcardSessionView: View {
                 backCard(word: word)
                     .transition(.asymmetric(insertion: .opacity, removal: .opacity))
             }
+
+            if settings.enableSwipeGestures && abs(dragOffset.width) > 36 {
+                let swipingRight = dragOffset.width > 0
+                VStack {
+                    HStack {
+                        if swipingRight {
+                            swipeStamp(title: "认识 · 良好", color: BrueckeTheme.neuterGreen)
+                            Spacer()
+                        } else {
+                            Spacer()
+                            swipeStamp(title: "再背 · 重来", color: BrueckeTheme.warningRed)
+                        }
+                    }
+                    Spacer()
+                }
+                .padding(24)
+                .allowsHitTesting(false)
+            }
         }
+        .offset(x: settings.enableSwipeGestures ? dragOffset.width : 0)
+        .rotationEffect(.degrees(settings.enableSwipeGestures ? Double(dragOffset.width / 24.0) : 0))
         .animation(.spring(response: 0.35, dampingFraction: 0.85), value: isFlipped)
+        .gesture(
+            DragGesture(minimumDistance: 24)
+                .onChanged { value in
+                    guard settings.enableSwipeGestures else { return }
+                    guard abs(value.translation.width) > abs(value.translation.height) else { return }
+                    dragOffset = value.translation
+                }
+                .onEnded { value in
+                    guard settings.enableSwipeGestures else {
+                        dragOffset = .zero
+                        return
+                    }
+                    if value.translation.width > 110 {
+                        withAnimation(.easeOut(duration: 0.18)) { dragOffset = .zero }
+                        applyRating(.good, word: word, card: card)
+                    } else if value.translation.width < -110 {
+                        withAnimation(.easeOut(duration: 0.18)) { dragOffset = .zero }
+                        applyRating(.again, word: word, card: card)
+                    } else {
+                        withAnimation(.spring(response: 0.3, dampingFraction: 0.75)) {
+                            dragOffset = .zero
+                        }
+                    }
+                }
+        )
+    }
+
+    private func swipeStamp(title: String, color: Color) -> some View {
+        Text(title)
+            .font(.headline.weight(.bold))
+            .padding(.horizontal, 14)
+            .padding(.vertical, 8)
+            .foregroundStyle(color)
+            .background(color.opacity(0.15), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+            .overlay(
+                RoundedRectangle(cornerRadius: 10, style: .continuous)
+                    .stroke(color, lineWidth: 2)
+            )
     }
 
     private func frontCard(word: WordEntry, card: ReviewCard) -> some View {
@@ -198,7 +266,8 @@ struct FlashcardSessionView: View {
                         label: "德语朗读",
                         tint: BrueckeTheme.masculineBlue,
                         onNormal: { speech.speakGerman(shouldMaskArticle ? word.german : word.germanWithArticle) },
-                        onSlow: { speech.speakGerman(shouldMaskArticle ? word.german : word.germanWithArticle, slow: true) }
+                        onSlow: { speech.speakGerman(shouldMaskArticle ? word.german : word.germanWithArticle, speed: .learningSlow) },
+                        onKidsSlow: { speech.speakGerman(shouldMaskArticle ? word.german : word.germanWithArticle, speed: .kidsSlow) }
                     )
                     .padding(.top, 6)
                 }
@@ -264,7 +333,7 @@ struct FlashcardSessionView: View {
 
             Spacer()
 
-            Text("轻点卡片或点击下方按钮揭晓答案")
+            Text(settings.enableSwipeGestures ? "轻点翻卡 · 左滑重来 · 右滑认识" : "轻点卡片或点击下方按钮揭晓答案")
                 .font(.caption)
                 .foregroundStyle(.tertiary)
         }
@@ -300,22 +369,26 @@ struct FlashcardSessionView: View {
 
                 // Main German Display
                 VStack(alignment: .leading, spacing: 6) {
-                    Text(word.germanWithArticle)
-                        .font(.system(size: 32, weight: .bold, design: .rounded))
-                        .foregroundStyle(word.accentColor)
+                    SyllableColoredText(
+                        text: word.germanWithArticle,
+                        enabled: settings.enableSyllableColoring,
+                        baseColor: word.accentColor,
+                        font: .system(size: 32 * settings.readerFontScale.scaleFactor, weight: .bold, design: .rounded)
+                    )
 
                     HStack(spacing: 12) {
                         Text(word.ipa)
                             .font(.callout)
                             .foregroundStyle(.secondary)
                         Spacer()
-                        PronunciationControlRow(
-                            label: "德语",
-                            tint: word.accentColor,
-                            onNormal: { speech.speakGerman(word.germanWithArticle) },
-                            onSlow: { speech.speakGerman(word.germanWithArticle, slow: true) }
-                        )
                     }
+                    PronunciationControlRow(
+                        label: "德语",
+                        tint: word.accentColor,
+                        onNormal: { speech.speakGerman(word.germanWithArticle) },
+                        onSlow: { speech.speakGerman(word.germanWithArticle, speed: .learningSlow) },
+                        onKidsSlow: { speech.speakGerman(word.germanWithArticle, speed: .kidsSlow) }
+                    )
                 }
 
                 // False Friend Alert Banner
@@ -420,22 +493,26 @@ struct FlashcardSessionView: View {
                             .foregroundStyle(.secondary)
                         Spacer()
                         Button {
-                            speech.speakGerman(word.exampleDE)
+                            speech.speakGerman(word.exampleDE, speed: settings.preferredSlowSpeed)
                         } label: {
-                            Label("德语例句", systemImage: "speaker.wave.2")
+                            Label("慢速例句", systemImage: "tortoise.fill")
                                 .font(.caption.weight(.medium))
                         }
                         Button {
-                            speech.speakEnglish(word.exampleEN, accent: settings.englishAccent)
+                            shadowingWord = word
                         } label: {
-                            Label("EN", systemImage: "speaker.wave.1")
+                            Label("跟读评分", systemImage: "mic.fill")
                                 .font(.caption.weight(.medium))
+                                .foregroundStyle(BrueckeTheme.neuterGreen)
                         }
                         .padding(.leading, 8)
                     }
 
-                    Text(word.exampleDE)
-                        .font(.subheadline.weight(.semibold))
+                    SyllableColoredText(
+                        text: word.exampleDE,
+                        enabled: settings.enableSyllableColoring,
+                        font: .system(size: 16 * settings.readerFontScale.scaleFactor, weight: .semibold)
+                    )
                     Text(word.exampleEN)
                         .font(.caption)
                         .foregroundStyle(BrueckeTheme.modifierTeal)

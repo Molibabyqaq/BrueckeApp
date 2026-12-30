@@ -1,0 +1,369 @@
+{
+  "version": 1,
+  "stories": [
+    {
+      "id": "story_kids_morning",
+      "titleDE": "Ein neuer Morgen in Berlin",
+      "titleZH": "柏林的新清晨（德国小学启蒙风）",
+      "subtitle": "极简短句 + 重复节奏，像德国一年级 Silbenbuch 绘本一样轻松起步",
+      "level": "A1",
+      "styleTag": "德国小学启蒙",
+      "iconName": "sunrise.fill",
+      "recommendedSpeed": "0.55x",
+      "kidsMethodTip": "开启上方「蓝红音节」开关，先用 0.55x 启蒙超慢速听两遍，再点击每一句跟着朗读！",
+      "keyWordIds": ["cog_01", "cog_02", "cog_04", "cog_08", "cog_09"],
+      "lines": [
+        {
+          "id": "m1",
+          "speaker": null,
+          "german": "Guten Morgen! Die Sonne scheint heute hell in Berlin.",
+          "english": "Good morning! The sun is shining brightly in Berlin today.",
+          "chinese": "早上好！今天柏林的阳光非常明媚。",
+          "note": "scheinen（照耀）与英语 shine 同源"
+        },
+        {
+          "id": "m2",
+          "speaker": null,
+          "german": "Lina steht auf und trinkt zuerst ein großes Glas Wasser.",
+          "english": "Lina gets up and first drinks a big glass of water.",
+          "chinese": "莉娜起床了，先喝了一大杯水。",
+          "note": "aufstehen 是可分动词，auf 放到句尾"
+        },
+        {
+          "id": "m3",
+          "speaker": null,
+          "german": "Zum Frühstück isst sie warmes Brot und einen frischen Apfel.",
+          "english": "For breakfast she eats warm bread and a fresh apple.",
+          "chinese": "早饭她吃了热面包和一个新鲜苹果。",
+          "note": "注意阳性第四格：einen frischen Apfel"
+        },
+        {
+          "id": "m4",
+          "speaker": null,
+          "german": "Sie trinkt ihren Kaffee gern mit warmer Milch.",
+          "english": "She likes to drink her coffee with warm milk.",
+          "chinese": "她喜欢在咖啡里加温牛奶喝。",
+          "note": "gern（喜欢地）放动词后表达喜好"
+        },
+        {
+          "id": "m5",
+          "speaker": null,
+          "german": "Heute ist ein schöner Tag. Lina hat sofort gute Laune.",
+          "english": "Today is a lovely day. Lina is immediately in a good mood.",
+          "chinese": "今天是美好的一天。莉娜立刻心情大好。",
+          "note": "gute Laune haben = 心情很好"
+        }
+      ]
+    },
+    {
+      "id": "story_bremen_kids",
+      "titleDE": "Die Bremer Stadtmusikanten",
+      "titleZH": "不来梅的音乐家（德国儿童经典简读）",
+      "subtitle": "每个德国小孩从小必读的格林童话，用 A1–A2 清晰句子改编",
+      "level": "A1",
+      "styleTag": "德国儿童童话",
+      "iconName": "music.note.house.fill",
+      "recommendedSpeed": "0.55x",
+      "kidsMethodTip": "德国孩子听童话时特别注意“重复句式”——留意文中动物们一次次说“Komm mit nach Bremen!”的语调！",
+      "keyWordIds": ["cog_06", "cog_07", "cog_14", "spk_11", "spk_18"],
+      "lines": [
+        {
+          "id": "b1",
+          "speaker": null,
+          "german": "Ein alter Esel möchte nicht mehr schwer arbeiten. Er geht nach Bremen.",
+          "english": "An old donkey no longer wants to work hard. He sets off for Bremen.",
+          "chinese": "一头老驴不想再干重活了。他出发去不来梅。",
+          "note": "gehen nach + 城市名（去某城市）"
+        },
+        {
+          "id": "b2",
+          "speaker": null,
+          "german": "Unterwegs trifft er einen müden Hund, eine Katze und einen Hahn.",
+          "english": "Along the way he meets a tired dog, a cat, and a rooster.",
+          "chinese": "路上他遇到了一只疲惫的狗、一只猫和一只公鸡。",
+          "note": "unterwegs = on the way（在路上）"
+        },
+        {
+          "id": "b3",
+          "speaker": "Esel",
+          "german": "Kommt alle mit! In Bremen machen wir zusammen Musik.",
+          "english": "Come along everyone! In Bremen we will make music together.",
+          "chinese": "大家一起来吧！在不来梅我们一起奏乐。",
+          "note": "mitkommen 可分动词祈使句：Kommt mit!"
+        },
+        {
+          "id": "b4",
+          "speaker": null,
+          "german": "Am Abend finden die vier Freunde ein kleines Haus im Wald.",
+          "english": "In the evening the four friends find a small house in the forest.",
+          "chinese": "傍晚，四个好朋友在森林里找到了一座小房子。",
+          "note": "im Wald = in dem Wald（第三格表位置）"
+        },
+        {
+          "id": "b5",
+          "speaker": null,
+          "german": "Sie singen so laut, dass die Räuber sofort weglaufen.",
+          "english": "They sing so loudly that the robbers immediately run away.",
+          "chinese": "他们唱得那么响亮，强盗们立刻吓跑了。",
+          "note": "so ..., dass ...（如此…以至于…）A2 核心从句"
+        },
+        {
+          "id": "b6",
+          "speaker": null,
+          "german": "Das Haus ist warm und gemütlich. Die Freunde bleiben für immer dort.",
+          "english": "The house is warm and cozy. The friends stay there forever.",
+          "chinese": "房子又暖和又温馨。朋友们永远留在了那里。",
+          "note": "gemütlich 是德国人最爱用来形容“家的温暖”的词"
+        }
+      ]
+    },
+    {
+      "id": "story_spoken_cafe",
+      "titleDE": "Kaffee, Kuchen und gute Laune",
+      "titleZH": "周末约咖啡（地道日常口语对话）",
+      "subtitle": "把 klappen、vorhaben、eigentlich、Bescheid geben 融进真实对话",
+      "level": "A2",
+      "styleTag": "日常口语对话",
+      "iconName": "cup.and.saucer.fill",
+      "recommendedSpeed": "0.72x",
+      "kidsMethodTip": "先用 0.72x 慢速跟读两遍，再切到 1.0x 模仿德国朋友聊天的自然连读节奏。",
+      "keyWordIds": ["spk_01", "spk_02", "spk_04", "spk_06", "spk_13", "spk_14"],
+      "lines": [
+        {
+          "id": "c1",
+          "speaker": "Max",
+          "german": "Hey! Was hast du am Samstag eigentlich vor?",
+          "english": "Hey! What plans do you actually have for Saturday?",
+          "chinese": "嘿！你周六其实有什么打算呀？",
+          "note": "eigentlich 让提问听起来轻松不生硬"
+        },
+        {
+          "id": "c2",
+          "speaker": "Chen",
+          "german": "Eigentlich habe ich noch nichts geplant. Warum fragst du?",
+          "english": "Actually I haven't planned anything yet. Why do you ask?",
+          "chinese": "其实我还没安排什么呢。怎么问这个？",
+          "note": "noch nichts = nothing yet"
+        },
+        {
+          "id": "c3",
+          "speaker": "Max",
+          "german": "Ich schlage vor, wir gehen in das gemütliche Café am Park.",
+          "english": "I suggest we go to the cozy café by the park.",
+          "chinese": "我建议咱们去公园旁边那家很温馨的咖啡馆。",
+          "note": "vorschlagen 提出建议"
+        },
+        {
+          "id": "c4",
+          "speaker": "Chen",
+          "german": "Auf jeden Fall! Passt dir 15 Uhr? Dann erledige ich morgens meine Einkäufe.",
+          "english": "Definitely! Does 3 PM work for you? Then I'll get my shopping done in the morning.",
+          "chinese": "一定去！下午3点你合适吗？那我上午先把东西买完。",
+          "note": "Passt dir + 时间？= 这个时间你方便吗？"
+        },
+        {
+          "id": "c5",
+          "speaker": "Max",
+          "german": "Super, das klappt perfekt! Übrigens, ich bringe dir das A2-Buch mit.",
+          "english": "Great, that works out perfectly! By the way, I'll bring along the A2 book for you.",
+          "chinese": "太棒了，完美合适！对了，我顺便把那本 A2 的书带给你。",
+          "note": "mitbringen 可分动词：顺便带来"
+        },
+        {
+          "id": "c6",
+          "speaker": "Chen",
+          "german": "Danke dir! Gib mir einfach kurz Bescheid, wenn du losgehst.",
+          "english": "Thanks! Just let me know briefly when you head out.",
+          "chinese": "谢啦！你出门的时候发消息说一声就行。",
+          "note": "Bescheid geben = 通知一声"
+        }
+      ]
+    },
+    {
+      "id": "story_uni_day",
+      "titleDE": "Mein erster Tag an der Uni",
+      "titleZH": "德国大学第一天（留德校园实战）",
+      "subtitle": "大课 Vorlesung、食堂 Mensa、图书馆与考试报名全覆盖",
+      "level": "A2",
+      "styleTag": "德国留学场景",
+      "iconName": "graduationcap.fill",
+      "recommendedSpeed": "0.72x",
+      "kidsMethodTip": "留学复合词很长（如 Universitätsbibliothek），打开「蓝红音节」立刻看懂拆解结构！",
+      "keyWordIds": ["stu_02", "stu_03", "stu_04", "stu_07", "stu_08", "stu_15"],
+      "lines": [
+        {
+          "id": "u1",
+          "speaker": null,
+          "german": "Heute beginnt mein erstes Semester an einer deutschen Universität.",
+          "english": "Today my first semester at a German university begins.",
+          "chinese": "今天我在德国大学的第一个学期正式开始了。",
+          "note": "das Semester（学期）复数同形"
+        },
+        {
+          "id": "u2",
+          "speaker": null,
+          "german": "Um zehn Uhr gehe ich in die große Vorlesung für Informatik.",
+          "english": "At ten o'clock I go to the big computer science lecture.",
+          "chinese": "十点钟我去上计算机专业的大课。",
+          "note": "die Vorlesung 总是阴性（-ung）"
+        },
+        {
+          "id": "u3",
+          "speaker": null,
+          "german": "Mittags essen meine Kommilitonen und ich zusammen in der Mensa.",
+          "english": "At noon my fellow students and I eat together in the university cafeteria.",
+          "chinese": "中午我和同学们一起在大学食堂吃饭。",
+          "note": "der Kommilitone = 大学同学（校园必知词）"
+        },
+        {
+          "id": "u4",
+          "speaker": null,
+          "german": "Am Nachmittag habe ich ein kleines Seminar und recherchiere in der Bibliothek.",
+          "english": "In the afternoon I have a small seminar and do research in the library.",
+          "chinese": "下午我有一节小班研讨课，并在图书馆查资料。",
+          "note": "recherchieren 过去分词是 recherchiert（不加 ge-）"
+        },
+        {
+          "id": "u5",
+          "speaker": null,
+          "german": "Bald muss ich mich online für die erste Prüfung anmelden.",
+          "english": "Soon I have to register online for the first exam.",
+          "chinese": "很快我得在网上报名参加第一场考试了。",
+          "note": "警惕假朋友：bald = soon（很快），不是秃头！"
+        },
+        {
+          "id": "u6",
+          "speaker": null,
+          "german": "Es ist ein bisschen stressig, aber ich freue mich sehr auf mein Studium.",
+          "english": "It is a bit stressful, but I am looking forward to my studies a lot.",
+          "chinese": "虽然有点紧张忙碌，但我非常期待我的留学生活。",
+          "note": "sich freuen auf + Akk. = 期待即将到来的事"
+        }
+      ]
+    },
+    {
+      "id": "story_housing_munich",
+      "titleDE": "Die Wohnungssuche in München",
+      "titleZH": "慕尼黑找房记（租房与落户实景）",
+      "subtitle": "冷租暖租、押金 Kaution、杂费 Nebenkosten 与市政厅 Anmeldung",
+      "level": "A2",
+      "styleTag": "德国生活实战",
+      "iconName": "house.and.flag.fill",
+      "recommendedSpeed": "0.72x",
+      "kidsMethodTip": "把文中的 Mietvertrag、Kaution、Nebenkosten 跟读熟，在德国看房签合同就能直接开口问房东！",
+      "keyWordIds": ["stu_01", "stu_10", "stu_11", "stu_12", "stu_13", "stu_14"],
+      "lines": [
+        {
+          "id": "h1",
+          "speaker": null,
+          "german": "Eine gute Wohnung in München zu finden ist gar nicht so einfach.",
+          "english": "Finding a good apartment in Munich is not that easy at all.",
+          "chinese": "在慕尼黑找一套好房子真的一点都不容易。",
+          "note": "gar nicht = not at all（根本不）"
+        },
+        {
+          "id": "h2",
+          "speaker": "Vermieter",
+          "german": "Die Kaltmiete beträgt 750 Euro, plus 150 Euro Nebenkosten.",
+          "english": "The base rent is 750 euros, plus 150 euros in utility costs.",
+          "chinese": "冷租是 750 欧元，加上 150 欧元水电暖杂费。",
+          "note": "betragen = 金额总计为（合同书面高频动词）"
+        },
+        {
+          "id": "h3",
+          "speaker": "Mieter",
+          "german": "Sind Heizung und Internet in den Nebenkosten enthalten?",
+          "english": "Are heating and internet included in the utility costs?",
+          "chinese": "暖气和网络包含在杂费里吗？",
+          "note": "enthalten sein = 被包含在内"
+        },
+        {
+          "id": "h4",
+          "speaker": "Vermieter",
+          "german": "Die Heizung ja, aber den Internetvertrag schließen Sie selbst ab.",
+          "english": "Heating yes, but you sign the internet contract yourself.",
+          "chinese": "暖气包含，但网络合约需要您自己去签。",
+          "note": "einen Vertrag abschließen = 签订合同"
+        },
+        {
+          "id": "h5",
+          "speaker": null,
+          "german": "Nach der Unterschrift unter dem Mietvertrag überweise ich die Kaution.",
+          "english": "After signing the rental contract, I transfer the security deposit.",
+          "chinese": "签完租房合同后，我转账支付了押金。",
+          "note": "überweisen = 银行转账"
+        },
+        {
+          "id": "h6",
+          "speaker": null,
+          "german": "Nächste Woche gehe ich zum Bürgeramt für meine Anmeldung.",
+          "english": "Next week I will go to the citizens' office for my address registration.",
+          "chinese": "下周我去市政厅办理住址落户登记。",
+          "note": "das Bürgeramt = 德国市政市民办事处"
+        }
+      ]
+    },
+    {
+      "id": "story_work_interview",
+      "titleDE": "Das erste Vorstellungsgespräch",
+      "titleZH": "第一场德国公司面试（职场实战）",
+      "subtitle": "面试、简历、试用期 Probezeit、薪资与假朋友 aktuell / Chef / bekommen",
+      "level": "A2",
+      "styleTag": "德国职场实战",
+      "iconName": "briefcase.fill",
+      "recommendedSpeed": "0.72x",
+      "kidsMethodTip": "特别注意对话里藏着的 3 个假朋友：aktuell（当前）、sympathisch（亲和力）、bekommen（收到）！",
+      "keyWordIds": ["wrk_01", "wrk_02", "wrk_04", "wrk_07", "ff_01", "ff_04", "ff_08"],
+      "lines": [
+        {
+          "id": "w1",
+          "speaker": null,
+          "german": "Letzte Woche habe ich meine Bewerbung mit Lebenslauf eingereicht.",
+          "english": "Last week I submitted my application with my resume.",
+          "chinese": "上周我递交了附带简历的求职申请。",
+          "note": "einreichen = 正式提交材料"
+        },
+        {
+          "id": "w2",
+          "speaker": null,
+          "german": "Schon nach drei Tagen habe ich eine Einladung zum Vorstellungsgespräch bekommen.",
+          "english": "After just three days I received an invitation to a job interview.",
+          "chinese": "仅仅三天后，我就收到了面试邀请。",
+          "note": "假朋友提醒：bekommen = receive（收到），不是 become！"
+        },
+        {
+          "id": "w3",
+          "speaker": "HR",
+          "german": "Erzählen Sie bitte kurz: Woran arbeiten Sie aktuell?",
+          "english": "Please tell us briefly: What are you currently working on?",
+          "chinese": "请简短介绍一下：您目前正在做什么项目？",
+          "note": "假朋友提醒：aktuell = currently（目前），不是 actually！"
+        },
+        {
+          "id": "w4",
+          "speaker": "Bewerber",
+          "german": "Aktuell entwickle ich eine iOS-App und übernehme gern Verantwortung im Team.",
+          "english": "Currently I am developing an iOS app and gladly take on responsibility in the team.",
+          "chinese": "目前我在开发一款 iOS 应用，也很乐意在团队中承担责任。",
+          "note": "Verantwortung übernehmen = 承担责任（面试加分句！）"
+        },
+        {
+          "id": "w5",
+          "speaker": "HR",
+          "german": "Die Probezeit dauert sechs Monate und Sie haben 30 Tage Urlaub pro Jahr.",
+          "english": "The probation period lasts six months and you have 30 days of vacation per year.",
+          "chinese": "试用期为六个月，您每年享有 30 天带薪年假。",
+          "note": "德国全职岗位标准福利：30 天 Urlaub"
+        },
+        {
+          "id": "w6",
+          "speaker": null,
+          "german": "Der Chef und die Kollegen waren sehr sympathisch. Das Gespräch lief super!",
+          "english": "The boss and colleagues were very likeable. The interview went great!",
+          "chinese": "老板和同事们都很有亲和力。这场面试进行得太顺利了！",
+          "note": "双假朋友巩固：Chef = 老板，sympathisch = 讨人喜欢/有亲和力"
+        }
+      ]
+    }
+  ]
+}

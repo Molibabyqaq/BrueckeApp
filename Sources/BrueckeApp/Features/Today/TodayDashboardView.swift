@@ -21,6 +21,7 @@ struct TodayDashboardView: View {
 
     @State private var selectedDirection: StudyDirection = .deToZh
     @State private var activeSession: StudySessionConfig?
+    @State private var showListeningPlayer: Bool = false
 
     var body: some View {
         NavigationStack {
@@ -29,6 +30,7 @@ struct TodayDashboardView: View {
                     headerBanner
                     directionPickerCard
                     dailyProgressCard
+                    quickToolsStrip
                     cefrRoadmapCard
                     scenarioQuickLaunchSection
                 }
@@ -43,6 +45,9 @@ struct TodayDashboardView: View {
             }
             .fullScreenCover(item: $activeSession) { config in
                 FlashcardSessionView(config: config)
+            }
+            .sheet(isPresented: $showListeningPlayer) {
+                ListeningPlayerView(decks: decks, allWords: words)
             }
         }
     }
@@ -244,6 +249,61 @@ struct TodayDashboardView: View {
         }
     }
 
+    private var mistakeWords: [WordEntry] {
+        words.filter { word in
+            word.reviewCards.contains { $0.lapses > 0 }
+        }
+    }
+
+    private var quickToolsStrip: some View {
+        HStack(spacing: 12) {
+            Button {
+                startMistakeSession()
+            } label: {
+                HStack(spacing: 10) {
+                    Image(systemName: "arrow.triangle.2.circlepath.circle.fill")
+                        .font(.title2)
+                        .foregroundStyle(BrueckeTheme.warningRed)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("错词一键专练")
+                            .font(.subheadline.weight(.semibold))
+                            .foregroundStyle(.primary)
+                        Text(mistakeWords.isEmpty ? "暂无错词，继续保持" : "待消灭 \(mistakeWords.count) 个难词")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
+                    Spacer()
+                }
+                .padding(12)
+                .background(BrueckeTheme.surfaceCard, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+            }
+            .buttonStyle(.plain)
+            .disabled(mistakeWords.isEmpty)
+
+            Button {
+                showListeningPlayer = true
+            } label: {
+                HStack(spacing: 10) {
+                    Image(systemName: "headphones.circle.fill")
+                        .font(.title2)
+                        .foregroundStyle(BrueckeTheme.modifierTeal)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("磨耳朵随身听")
+                            .font(.subheadline.weight(.semibold))
+                            .foregroundStyle(.primary)
+                        Text("0.55x 慢速连播")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
+                    Spacer()
+                }
+                .padding(12)
+                .background(BrueckeTheme.surfaceCard, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+            }
+            .buttonStyle(.plain)
+        }
+    }
+
     private var cefrRoadmapCard: some View {
         let learnedDE = words.filter { ($0.card(for: .deToZh)?.reps ?? 0) > 0 }.count
         let totalWords = max(words.count, 1)
@@ -346,6 +406,16 @@ struct TodayDashboardView: View {
         guard !ids.isEmpty else { return }
         activeSession = StudySessionConfig(
             title: "今日智能队列",
+            direction: selectedDirection,
+            wordIds: ids
+        )
+    }
+
+    private func startMistakeSession() {
+        let ids = mistakeWords.map(\.id)
+        guard !ids.isEmpty else { return }
+        activeSession = StudySessionConfig(
+            title: "错词强化专练",
             direction: selectedDirection,
             wordIds: ids
         )

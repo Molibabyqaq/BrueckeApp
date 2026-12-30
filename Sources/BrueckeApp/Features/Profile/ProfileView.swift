@@ -78,6 +78,29 @@ struct ProfileView: View {
                     Toggle("复习时隐藏冠词颜色（防作弊）", isOn: $bindableSettings.hideGenderColorOnReviewFront)
                 }
 
+                Section("界面外观与学习体验") {
+                    Picker("外观主题", selection: $bindableSettings.appearanceMode) {
+                        ForEach(AppAppearanceMode.allCases) { mode in
+                            Text(mode.title).tag(mode)
+                        }
+                    }
+
+                    Picker("文字大小", selection: $bindableSettings.readerFontScale) {
+                        ForEach(ReaderFontScale.allCases) { scale in
+                            Text(scale.title).tag(scale)
+                        }
+                    }
+
+                    Picker("默认慢速语音", selection: $bindableSettings.preferredSlowSpeed) {
+                        ForEach(SpeechSpeedPreset.allCases) { speed in
+                            Text(speed.title).tag(speed)
+                        }
+                    }
+
+                    Toggle("德国小学蓝红音节着色", isOn: $bindableSettings.enableSyllableColoring)
+                    Toggle("闪卡左右滑动快捷手势", isOn: $bindableSettings.enableSwipeGestures)
+                }
+
                 Section("A1 → C1 路线规划") {
                     ForEach(CEFRLevel.allCases) { level in
                         HStack {

@@ -6,6 +6,7 @@ import BrueckeCore
 
 private enum LexiconFilter: String, CaseIterable, Identifiable {
     case all = "全部"
+    case mistakes = "错词本"
     case bookmarked = "生词本"
     case falseFriends = "假朋友"
     case dailySpoken = "日常口语"
@@ -48,7 +49,20 @@ struct LexiconView: View {
                         }
                     }
                 } header: {
-                    Text("词条列表（\(filteredWords.count)）")
+                    HStack {
+                        Text("词条列表（\(filteredWords.count)）")
+                        Spacer()
+                        if (selectedFilter == .mistakes || selectedFilter == .bookmarked) && !filteredWords.isEmpty {
+                            Button("一键专练") {
+                                activeSession = StudySessionConfig(
+                                    title: selectedFilter.rawValue + "专练",
+                                    direction: .deToZh,
+                                    wordIds: filteredWords.map(\.id)
+                                )
+                            }
+                            .font(.caption.weight(.semibold))
+                        }
+                    }
                 }
             }
             .listStyle(.insetGrouped)
@@ -65,6 +79,8 @@ struct LexiconView: View {
         switch selectedFilter {
         case .all:
             base = words
+        case .mistakes:
+            base = words.filter { word in word.reviewCards.contains { $0.lapses > 0 } }
         case .bookmarked:
             base = words.filter { $0.isBookmarked }
         case .falseFriends:

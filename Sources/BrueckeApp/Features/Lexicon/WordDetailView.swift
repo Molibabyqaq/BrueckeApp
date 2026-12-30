@@ -10,6 +10,7 @@ struct WordDetailView: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(SpeechService.self) private var speech
     @Environment(AppSettings.self) private var settings
+    @State private var showShadowing: Bool = false
 
     var body: some View {
         ScrollView {
@@ -26,9 +27,12 @@ struct WordDetailView: View {
                         WordTagBadge(text: word.scenario.title, color: BrueckeTheme.masculineBlue)
                     }
 
-                    Text(word.germanWithArticle)
-                        .font(.system(size: 34, weight: .bold, design: .rounded))
-                        .foregroundStyle(word.accentColor)
+                    SyllableColoredText(
+                        text: word.germanWithArticle,
+                        enabled: settings.enableSyllableColoring,
+                        baseColor: word.accentColor,
+                        font: .system(size: 34 * settings.readerFontScale.scaleFactor, weight: .bold, design: .rounded)
+                    )
 
                     Text(word.ipa)
                         .font(.callout)
@@ -43,7 +47,8 @@ struct WordDetailView: View {
                         label: "德语朗读",
                         tint: word.accentColor,
                         onNormal: { speech.speakGerman(word.germanWithArticle) },
-                        onSlow: { speech.speakGerman(word.germanWithArticle, slow: true) }
+                        onSlow: { speech.speakGerman(word.germanWithArticle, speed: .learningSlow) },
+                        onKidsSlow: { speech.speakGerman(word.germanWithArticle, speed: .kidsSlow) }
                     )
                     .padding(.top, 4)
                 }
@@ -151,21 +156,25 @@ struct WordDetailView: View {
                             .font(.subheadline.weight(.semibold))
                         Spacer()
                         Button {
-                            speech.speakGerman(word.exampleDE)
+                            speech.speakGerman(word.exampleDE, speed: settings.preferredSlowSpeed)
                         } label: {
-                            Label("德语", systemImage: "speaker.wave.2")
+                            Label("慢速", systemImage: "tortoise.fill")
                                 .font(.caption)
                         }
                         Button {
-                            speech.speakEnglish(word.exampleEN, accent: settings.englishAccent)
+                            showShadowing = true
                         } label: {
-                            Label("英语", systemImage: "speaker.wave.1")
+                            Label("跟读评分", systemImage: "mic.fill")
                                 .font(.caption)
+                                .foregroundStyle(BrueckeTheme.neuterGreen)
                         }
                         .padding(.leading, 8)
                     }
-                    Text(word.exampleDE)
-                        .font(.body.weight(.semibold))
+                    SyllableColoredText(
+                        text: word.exampleDE,
+                        enabled: settings.enableSyllableColoring,
+                        font: .system(size: 16 * settings.readerFontScale.scaleFactor, weight: .semibold)
+                    )
                     Text(word.exampleEN)
                         .font(.subheadline)
                         .foregroundStyle(BrueckeTheme.modifierTeal)
@@ -204,6 +213,14 @@ struct WordDetailView: View {
         .background(BrueckeTheme.groupedBackground)
         .navigationTitle(word.german)
         .navigationBarTitleDisplayMode(.inline)
+        .sheet(isPresented: $showShadowing) {
+            ShadowingPracticeSheet(
+                targetGerman: word.exampleDE,
+                chineseHint: word.exampleZH,
+                englishHint: word.exampleEN,
+                speed: settings.preferredSlowSpeed
+            )
+        }
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Button {

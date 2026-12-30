@@ -9,44 +9,83 @@ import BrueckeCore
 @Observable
 final class SpeechService: NSObject, AVSpeechSynthesizerDelegate {
     private let synthesizer = AVSpeechSynthesizer()
+    private var activeContinuation: CheckedContinuation<Bool, Never>?
     var isSpeaking: Bool = false
 
     override init() {
         super.init()
         synthesizer.delegate = self
-        configureAudioSession()
+        restorePlaybackSession()
     }
 
-    private func configureAudioSession() {
+    func restorePlaybackSession() {
         #if os(iOS)
         do {
             let session = AVAudioSession.sharedInstance()
             try session.setCategory(.playback, mode: .spokenAudio, options: [.duckOthers])
             try session.setActive(true)
         } catch {
-            // Audio session fallback is safe to ignore on simulator/preview
+            // Safe fallback on simulator/preview
         }
         #endif
     }
 
     func speakGerman(_ text: String, slow: Bool = false) {
-        speak(text, languageCode: "de-DE", slow: slow)
+        speakGerman(text, speed: slow ? .learningSlow : .normal)
+    }
+
+    func speakGerman(_ text: String, speed: SpeechSpeedPreset) {
+        speak(text, languageCode: "de-DE", rate: speed.utteranceRate)
     }
 
     func speakEnglish(_ text: String, accent: EnglishAccent = .us, slow: Bool = false) {
-        speak(text, languageCode: accent.rawValue, slow: slow)
+        speak(text, languageCode: accent.rawValue, rate: slow ? SpeechSpeedPreset.learningSlow.utteranceRate : SpeechSpeedPreset.normal.utteranceRate)
+    }
+
+    func speakChinese(_ text: String) {
+        speak(text, languageCode: "zh-CN", rate: 0.49)
+    }
+
+    /// Speaks text and suspends until finished (returns true) or cancelled/stopped (returns false).
+    func speakAndWait(_ text: String, languageCode: String, rate: Float) async -> Bool {
+        let cleaned = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !cleaned.isEmpty else { return true }
+
+        finishPendingContinuation(completedNormally: false)
+        restorePlaybackSession()
+
+        if synthesizer.isSpeaking {
+            synthesizer.stopSpeaking(at: .immediate)
+        }
+
+        return await withCheckedContinuation { continuation in
+            self.activeContinuation = continuation
+
+            let utterance = AVSpeechUtterance(string: cleaned)
+            utterance.voice = bestVoice(for: languageCode)
+            utterance.rate = rate
+            utterance.pitchMultiplier = 1.0
+            utterance.preUtteranceDelay = 0.04
+
+            self.isSpeaking = true
+            self.synthesizer.speak(utterance)
+        }
     }
 
     func stop() {
+        finishPendingContinuation(completedNormally: false)
         if synthesizer.isSpeaking {
             synthesizer.stopSpeaking(at: .immediate)
         }
         isSpeaking = false
     }
 
-    private func speak(_ text: String, languageCode: String, slow: Bool) {
+    private func speak(_ text: String, languageCode: String, rate: Float) {
         let cleaned = text.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !cleaned.isEmpty else { return }
+
+        finishPendingContinuation(completedNormally: false)
+        restorePlaybackSession()
 
         if synthesizer.isSpeaking {
             synthesizer.stopSpeaking(at: .immediate)
@@ -54,12 +93,19 @@ final class SpeechService: NSObject, AVSpeechSynthesizerDelegate {
 
         let utterance = AVSpeechUtterance(string: cleaned)
         utterance.voice = bestVoice(for: languageCode)
-        utterance.rate = slow ? 0.36 : 0.48
+        utterance.rate = rate
         utterance.pitchMultiplier = 1.0
         utterance.preUtteranceDelay = 0.03
 
         isSpeaking = true
         synthesizer.speak(utterance)
+    }
+
+    private func finishPendingContinuation(completedNormally: Bool) {
+        if let continuation = activeContinuation {
+            activeContinuation = nil
+            continuation.resume(returning: completedNormally)
+        }
     }
 
     private func bestVoice(for languageCode: String) -> AVSpeechSynthesisVoice? {
@@ -78,12 +124,14 @@ final class SpeechService: NSObject, AVSpeechSynthesizerDelegate {
     nonisolated func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didFinish utterance: AVSpeechUtterance) {
         Task { @MainActor in
             self.isSpeaking = false
+            self.finishPendingContinuation(completedNormally: true)
         }
     }
 
     nonisolated func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didCancel utterance: AVSpeechUtterance) {
         Task { @MainActor in
             self.isSpeaking = false
+            self.finishPendingContinuation(completedNormally: false)
         }
     }
 }
